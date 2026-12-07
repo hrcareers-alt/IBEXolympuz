@@ -12,11 +12,17 @@ Cloud Agents and automations on this environment receive:
 
 That value is a Google service-account key for `jobstreet@olympuz-cnx.iam.gserviceaccount.com`. It is injected by the environment. Do not commit a key file.
 
-Share every traction workbook with that account as **Editor** or the run cannot read or write it. Direct Sourcing is already shared. These still need sharing:
+Share every traction workbook with that account as **Editor** or the run cannot read or write it.
 
-- Apply or Refer & EARN, `1NoRX955F0dpxMReiC-6lcd3hgxFDccS3H9hzabTQghE` (MODERN TRACTION and NEW AFFILIATE)
-- `1VCTneWcGi78Ce2hQGhYOnB2lUK8Pj5sYCNN30Cr9vqU`
-- Apply For A Job Across All Partners, `1PYPebwsRPiO8y7ogsMegRpSFmR3E84gGPnJohcjm04o` (not uploaded; none of its tabs are in the named list)
+Readable by the service account as of 8 December 2026:
+
+- DIRECT SOURCING TRACTION - EXPENSE, `12B9N-5AGpWBT8R1ePXBZIwnFmBC7MadIPo5NESUbAuw`. The link opens JS Sheet (IBEX column M, still blank). The upload uses JOBSTREET 2, BOSS JOB, MYNIMO, and FOUNDIT, column N.
+- Apply For A Job Across All Partners, `1PYPebwsRPiO8y7ogsMegRpSFmR3E84gGPnJohcjm04o`. Link gid `705267338` is not a current tab. Only `IBEX - Imus` column V is an IBEX header, and it is not uploaded.
+- WebHub, `1VCTneWcGi78Ce2hQGhYOnB2lUK8Pj5sYCNN30Cr9vqU`. The link opens Foundever - Cebu City, where column V is Foundever. Five IBEX site tabs use column V and are not uploaded.
+
+Still not shared with the service account:
+
+- Apply or Refer & EARN, `1NoRX955F0dpxMReiC-6lcd3hgxFDccS3H9hzabTQghE`. MODERN TRACTION column Z and NEW AFFILIATE column P are the IBEX cells. The connected Google account can read them; the service account cannot.
 
 ## Run the dry-run
 

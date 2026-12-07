@@ -1,7 +1,10 @@
 """Traction tabs the IBEX upload reads.
 
-Only a blank cell whose header is IBEX is eligible. JS Sheet is linked from
-the Direct Sourcing URL but is not one of the named tabs, so it is omitted.
+Only a blank cell whose header is IBEX is eligible. The Direct Sourcing link
+opens JS Sheet (IBEX in column M). That tab, and the other IBEX columns found
+on 8 December 2026, stay out of this list until they are named in the upload
+rules. The named Direct Sourcing tabs are JOBSTREET 2, BOSS JOB, MYNIMO, and
+FOUNDIT.
 """
 
 from __future__ import annotations
@@ -29,13 +32,14 @@ class TabSpec:
 DIRECT_SOURCING_ID = "12B9N-5AGpWBT8R1ePXBZIwnFmBC7MadIPo5NESUbAuw"
 REFERRAL_ID = "1NoRX955F0dpxMReiC-6lcd3hgxFDccS3H9hzabTQghE"
 
-# Shared with the connected Google account, but not with the service account,
-# and none of its current tabs are in the upload list.
+# Service account can read this. The URL gid 705267338 is not a current tab.
+# The only IBEX header is IBEX - Imus, column V. Not in the upload list.
 PARTNER_APPLICATIONS_ID = "1PYPebwsRPiO8y7ogsMegRpSFmR3E84gGPnJohcjm04o"
 
-# Listed by the user. Neither the service account nor the connected Google
-# account can open it, so its tabs are not guessed.
-UNOPENED_SPREADSHEET_ID = "1VCTneWcGi78Ce2hQGhYOnB2lUK8Pj5sYCNN30Cr9vqU"
+# WebHub. Service account can read it. The URL opens Foundever - Cebu City,
+# whose column V is Foundever, not IBEX. IBEX site tabs use column V and are
+# not in the upload list.
+WEBHUB_ID = "1VCTneWcGi78Ce2hQGhYOnB2lUK8Pj5sYCNN30Cr9vqU"
 
 _DIRECT = dict(
     spreadsheet_id=DIRECT_SOURCING_ID,

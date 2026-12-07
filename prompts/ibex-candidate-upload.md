@@ -12,7 +12,7 @@ The Google service account is the environment secret `GOOGLE_SERVICE_ACCOUNT_JSO
 - Never print the JSON, never commit it, and never paste it into a sheet, a plan file in git, or a pull request.
 - If the variable is missing, stop and say the secret `GOOGLE_SERVICE_ACCOUNT_JSON` is not on this run.
 
-The service account can edit **DIRECT SOURCING TRACTION - EXPENSE**. It cannot open the other traction workbooks until those files are shared with that account as **Editor**. If a workbook returns 403 or 404, skip it, name the file id in the run summary, and do not copy candidate rows into the repository.
+The service account can edit Direct Sourcing, Apply For A Job Across All Partners, and WebHub. It cannot open Apply or Refer & EARN until that file is shared with the account as **Editor**. If a workbook returns 403 or 404, skip it, name the file id in the run summary, and do not copy candidate rows into the repository.
 
 ## What to run
 
@@ -42,11 +42,13 @@ Read a row only when its IBEX cell is blank. Skip a row when name, mobile, and e
 
 Confirm the header of that column contains `IBEX` before trusting it. The selector refuses the tab when the header does not.
 
-Do not upload from any other tab. In particular:
+Do not upload from any other tab. Rechecked 8 December 2026:
 
-- **JS Sheet** on the Direct Sourcing workbook has an IBEX column (M) and is not in this list.
-- **Apply For A Job Across All Partners** `1PYPebwsRPiO8y7ogsMegRpSFmR3E84gGPnJohcjm04o` has no tab named in the table above. Its link gid `705267338` is not a current tab. Leave it alone, including `IBEX - Imus`.
-- Workbook `1VCTneWcGi78Ce2hQGhYOnB2lUK8Pj5sYCNN30Cr9vqU` (gid `1494757615`) could not be opened. Do not guess its tabs. Skip it until it is shared, then upload a tab only if its name is one of the six tabs above.
+- **JS Sheet** is the tab the Direct Sourcing link opens. Column M is `IBEX` and every data row there is still blank (about 11,666 rows). It is not in the list above.
+- Direct Sourcing also has an `IBEX` header on Career Flex PH (M), Career Flex Modern (N), Direct Hirng XTRA (N), Career Flex Application Form (O), Career Flex Modern 2 (N), Elite Careers PH (M), Elite Careers PH Modern (N), CareerEdge Modern (N), CareerWave PH Modern (N), Job Sprint PH Modern (N), JobFlex PH Modern (N), CareerDoor PH Modern (N), CareerFind PH Modern (N), and Worksphere (M). Leave those tabs alone.
+- **Apply For A Job Across All Partners** `1PYPebwsRPiO8y7ogsMegRpSFmR3E84gGPnJohcjm04o` is readable. Link gid `705267338` is not a current tab. The only `IBEX` header is `IBEX - Imus` column V (two submitted rows, remark still blank). Leave it alone.
+- **WebHub** `1VCTneWcGi78Ce2hQGhYOnB2lUK8Pj5sYCNN30Cr9vqU` is readable. The link opens `Foundever - Cebu City` (gid `1494757615`). Column V there is `Foundever`, not IBEX. The IBEX site tabs (`IBEX - Pasig - IBEX`, `IBEX - Parañaque & Quezon`, `IBEX - Davao`, `IBEX - Muntinlupa Alabang`, `IBEX - Tagbilaran Bohol`) use column V and have only one or two rows, all with a blank IBEX cell. Leave them alone.
+- On Apply or Refer & EARN, `MYNIMO` and `JOBSTREET` have no IBEX column. `BOSS JOB` on that workbook has no header row and no IBEX column. Use the Direct Sourcing tabs of those names instead. `MODERN TRACTION` column Z and `NEW AFFILIATE REFERRAL SYSTEM` column P are the IBEX cells, confirmed from the header row.
 
 One form per person. The plan groups rows that share a mobile number. After one recorded response, write the remark on every still-blank IBEX cell listed for that person.
 
