@@ -47,4 +47,4 @@ python3 -m unittest tests.test_mapping
 
 The paste-ready prompt is [prompts/ibex-candidate-upload.md](prompts/ibex-candidate-upload.md).
 
-Create the automation at [cursor.com/automations](https://cursor.com/automations), attach this repository and this environment, and paste that prompt. Set the trigger to cron `0 * * * 1-5`: every hour on the hour, Monday through Friday. `0 0 * * 1-5` runs once a day and is the wrong expression for this. Each run submits at most 10 people, and only after the form page says the response was recorded does it write `Executive Team`.
+Create the automation at [cursor.com/automations](https://cursor.com/automations), attach this repository and this environment, and paste that prompt. Set the trigger to cron `0 * * * *`: every hour of every day, including weekends. Each run submits at most 10 people, and only after the form page says the response was recorded does it write `Executive Team`.

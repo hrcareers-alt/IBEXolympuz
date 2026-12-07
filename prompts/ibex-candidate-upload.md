@@ -1,6 +1,6 @@
 # IBEX candidate upload
 
-Paste this into a Cursor Automation prompt. Attach this repository and the environment that injects `GOOGLE_SERVICE_ACCOUNT_JSON`. Schedule: hourly on weekdays, cron `0 * * * 1-5` (minute 0 of every hour, Monday–Friday). `0 0 * * 1-5` is once a day at midnight, not hourly. One run submits at most 10 people, then stops, so the next hour continues.
+Paste this into a Cursor Automation prompt. Attach this repository and the environment that injects `GOOGLE_SERVICE_ACCOUNT_JSON`. Schedule: every hour of every day, cron `0 * * * *` (minute 0, no weekday stop). One run submits at most 10 people, then stops, so the next hour continues.
 
 You endorse new candidates to the IBEX pre-job form and write `Executive Team` back on the IBEX cell. Use the repository selector. Do not invent a second set of rules.
 
