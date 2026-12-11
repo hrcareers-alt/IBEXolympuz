@@ -12,7 +12,12 @@ The Google service account is the environment secret `GOOGLE_SERVICE_ACCOUNT_JSO
 - Never print the JSON, never commit it, and never paste it into a sheet, a plan file in git, or a pull request.
 - If the variable is missing, stop and say the secret `GOOGLE_SERVICE_ACCOUNT_JSON` is not on this run.
 
-The service account can edit Direct Sourcing, Apply For A Job Across All Partners, and WebHub. It cannot open Apply or Refer & EARN until that file is shared with the account as **Editor**. If a workbook returns 403 or 404, skip it, name the file id in the run summary, and do not copy candidate rows into the repository.
+The service account reads these four workbooks. If one returns 403 or 404, skip that workbook, name the file id in the run summary, and do not copy candidate rows into the repository.
+
+- DIRECT SOURCING TRACTION - EXPENSE `12B9N-5AGpWBT8R1ePXBZIwnFmBC7MadIPo5NESUbAuw`
+- WebHub `1VCTneWcGi78Ce2hQGhYOnB2lUK8Pj5sYCNN30Cr9vqU`
+- Apply For A Job Across All Partners `1PYPebwsRPiO8y7ogsMegRpSFmR3E84gGPnJohcjm04o`
+- Apply or Refer & EARN `1NoRX955F0dpxMReiC-6lcd3hgxFDccS3H9hzabTQghE`
 
 ## What to run
 
@@ -25,30 +30,21 @@ python3 -m ibex plan --out /tmp/ibex-plan.json --limit 10
 
 `summary` prints counts only. `plan` writes the next 10 people to `/tmp/ibex-plan.json`. That file contains names, mobiles, and emails. Leave it in `/tmp`. Do not commit it.
 
-The plan is the only batch you may submit. If `people` is empty, report the counts and stop. Do not go looking for extra rows.
+The plan is the only batch you may submit. If `people` is empty, report the counts and stop. Do not go looking for extra rows. The 10 people are taken in rotation across tabs, so one large sheet does not block the others.
 
 ## Rows in scope
 
-Read a row only when its IBEX cell is blank. Skip a row when name, mobile, and email are all empty. The selector already applies this.
+Check every tab in the four workbooks whose header row has a column named exactly `IBEX`. That includes JS Sheet, CareerPlug PH, WorkSync PH Modern, WorkLink PH, the Career Flex and Elite Careers tabs, XTRA Olympus, FOUNDIT, JOBSTREET 2, BOSS JOB, MYNIMO, MODERN TRACTION, NEW AFFILIATE REFERRAL SYSTEM, IBEX - Imus, and the WebHub IBEX site tabs. Do not keep an old allowlist. A new tab is in scope as soon as one header cell is exactly `IBEX`.
 
-| Code | Workbook | Tab | IBEX cell |
-| --- | --- | --- | --- |
-| JOBSTREET 2 | DIRECT SOURCING TRACTION - EXPENSE `12B9N-5AGpWBT8R1ePXBZIwnFmBC7MadIPo5NESUbAuw` | JOBSTREET 2 | column N |
-| BOSS JOB | same workbook | BOSS JOB | column N |
-| MYNIMO | same workbook | MYNIMO | column N |
-| FOUNDIT | same workbook | FOUNDIT | column N |
-| MT | Apply or Refer & EARN `1NoRX955F0dpxMReiC-6lcd3hgxFDccS3H9hzabTQghE` | MODERN TRACTION | column Z |
-| NA | same workbook | NEW AFFILIATE REFERRAL SYSTEM | column P |
+The selector finds that column from the header, then finds first name, last name, mobile, email, town, BPO experience, other experience, and education from the same header row. Column letters differ by tab. Trust the header, not a remembered letter.
 
-Confirm the header of that column contains `IBEX` before trusting it. The selector refuses the tab when the header does not.
+Read a row only when its IBEX cell is blank. Skip a row when name, mobile, and email are all empty.
 
-Do not upload from any other tab. Rechecked 8 December 2026:
+Skip a tab that has no header cell equal to `IBEX`. These linked tabs are not IBEX queues:
 
-- **JS Sheet** is the tab the Direct Sourcing link opens. Column M is `IBEX` and every data row there is still blank (about 11,666 rows). It is not in the list above.
-- Direct Sourcing also has an `IBEX` header on Career Flex PH (M), Career Flex Modern (N), Direct Hirng XTRA (N), Career Flex Application Form (O), Career Flex Modern 2 (N), Elite Careers PH (M), Elite Careers PH Modern (N), CareerEdge Modern (N), CareerWave PH Modern (N), Job Sprint PH Modern (N), JobFlex PH Modern (N), CareerDoor PH Modern (N), CareerFind PH Modern (N), and Worksphere (M). Leave those tabs alone.
-- **Apply For A Job Across All Partners** `1PYPebwsRPiO8y7ogsMegRpSFmR3E84gGPnJohcjm04o` is readable. Link gid `705267338` is not a current tab. The only `IBEX` header is `IBEX - Imus` column V (two submitted rows, remark still blank). Leave it alone.
-- **WebHub** `1VCTneWcGi78Ce2hQGhYOnB2lUK8Pj5sYCNN30Cr9vqU` is readable. The link opens `Foundever - Cebu City` (gid `1494757615`). Column V there is `Foundever`, not IBEX. The IBEX site tabs (`IBEX - Pasig - IBEX`, `IBEX - Parañaque & Quezon`, `IBEX - Davao`, `IBEX - Muntinlupa Alabang`, `IBEX - Tagbilaran Bohol`) use column V and have only one or two rows, all with a blank IBEX cell. Leave them alone.
-- On Apply or Refer & EARN, `MYNIMO` and `JOBSTREET` have no IBEX column. `BOSS JOB` on that workbook has no header row and no IBEX column. Use the Direct Sourcing tabs of those names instead. `MODERN TRACTION` column Z and `NEW AFFILIATE REFERRAL SYSTEM` column P are the IBEX cells, confirmed from the header row.
+- WebHub `Foundever - Cebu City` (gid `1494757615`). Column V is `Foundever`.
+- Apply For A Job `Full Potential Solutions - Davao City` (gid `212415266`). No IBEX column.
+- On Apply or Refer, `MYNIMO`, `JOBSTREET`, and `BOSS JOB` have no IBEX column. The Direct Sourcing tabs of those names do, and those are in scope.
 
 One form per person. The plan groups rows that share a mobile number. After one recorded response, write the remark on every still-blank IBEX cell listed for that person.
 

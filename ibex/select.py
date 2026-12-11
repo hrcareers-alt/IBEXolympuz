@@ -13,8 +13,9 @@ from ibex.mapping import (
     normalize_email,
     normalize_mobile,
 )
+from ibex.discover import discover_tabs
 from ibex.sheets import SheetsError, batch_columns
-from ibex.sources import BATCH_LIMIT, REMARK, TABS, TabSpec
+from ibex.sources import BATCH_LIMIT, REMARK, TabSpec
 
 
 @dataclass
@@ -105,15 +106,19 @@ def _read_tab(service, spec: TabSpec) -> tuple[TabReport, list[Person]]:
         "education": spec.education,
         "ibex": spec.ibex,
     }
-    fetched = batch_columns(service, spec.spreadsheet_id, spec.tab, list(letters.values()))
-    header = fetched["_headers"][list(letters.values()).index(spec.ibex)]
+    requested = [letter for letter in letters.values() if letter]
+    fetched = batch_columns(service, spec.spreadsheet_id, spec.tab, requested)
+    header = fetched["_headers"][requested.index(spec.ibex)] if spec.ibex in requested else []
     header_text = header[0] if header else ""
-    if "ibex" not in header_text.lower():
+    if header_text.strip().lower() != "ibex":
         report.error = f"Column {spec.ibex} header is {header_text!r}, not IBEX. Skipped."
         return report, []
 
-    columns = {name: fetched[letter] for name, letter in letters.items()}
-    height = max(len(values) for values in columns.values())
+    columns = {
+        name: fetched[letter] if letter else []
+        for name, letter in letters.items()
+    }
+    height = max((len(values) for values in columns.values()), default=0)
     report.scanned = height
     people: list[Person] = []
     for index in range(height):
@@ -212,7 +217,22 @@ class Selection:
     target_date: str
 
     def batch(self, limit: int = BATCH_LIMIT) -> list[Person]:
-        return self.people[:limit]
+        """Up to `limit` people, rotating across tabs so one sheet cannot fill the hour."""
+        buckets: dict[tuple[str, str], list[Person]] = {}
+        order: list[tuple[str, str]] = []
+        for person in self.people:
+            row = person.rows[0] if person.rows else None
+            key = (row.spreadsheet_id, row.tab) if row else ("", "")
+            if key not in buckets:
+                buckets[key] = []
+                order.append(key)
+            buckets[key].append(person)
+        picked: list[Person] = []
+        while len(picked) < limit and any(buckets[key] for key in order):
+            for key in order:
+                if buckets[key] and len(picked) < limit:
+                    picked.append(buckets[key].pop(0))
+        return picked
 
     def as_plan(self, limit: int = BATCH_LIMIT) -> dict:
         batch = self.batch(limit)
@@ -241,12 +261,17 @@ class Selection:
         }
 
 
-def select_candidates(service, tabs: tuple[TabSpec, ...] = TABS) -> Selection:
+def select_candidates(service, tabs: list[tuple[TabSpec, str | None]] | None = None) -> Selection:
+    discovered = tabs if tabs is not None else discover_tabs(service)
     reports: list[TabReport] = []
     people: list[Person] = []
     seen_sheets: set[str] = set()
     denied: set[str] = set()
-    for spec in tabs:
+    for spec, problem in discovered:
+        if problem:
+            report = TabReport(spec=spec, error=problem)
+            reports.append(report)
+            continue
         if spec.spreadsheet_id in denied:
             report = TabReport(spec=spec)
             report.error = (

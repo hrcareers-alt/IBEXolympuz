@@ -14,15 +14,12 @@ That value is a Google service-account key for `jobstreet@olympuz-cnx.iam.gservi
 
 Share every traction workbook with that account as **Editor** or the run cannot read or write it.
 
-Readable by the service account as of 8 December 2026:
+The selector checks every tab in these workbooks whose header row has a column named `IBEX`. Tabs without that header are skipped.
 
-- DIRECT SOURCING TRACTION - EXPENSE, `12B9N-5AGpWBT8R1ePXBZIwnFmBC7MadIPo5NESUbAuw`. The link opens JS Sheet (IBEX column M, still blank). The upload uses JOBSTREET 2, BOSS JOB, MYNIMO, and FOUNDIT, column N.
-- Apply For A Job Across All Partners, `1PYPebwsRPiO8y7ogsMegRpSFmR3E84gGPnJohcjm04o`. Link gid `705267338` is not a current tab. Only `IBEX - Imus` column V is an IBEX header, and it is not uploaded.
-- WebHub, `1VCTneWcGi78Ce2hQGhYOnB2lUK8Pj5sYCNN30Cr9vqU`. The link opens Foundever - Cebu City, where column V is Foundever. Five IBEX site tabs use column V and are not uploaded.
-
-Still not shared with the service account:
-
-- Apply or Refer & EARN, `1NoRX955F0dpxMReiC-6lcd3hgxFDccS3H9hzabTQghE`. MODERN TRACTION column Z and NEW AFFILIATE column P are the IBEX cells. The connected Google account can read them; the service account cannot.
+- DIRECT SOURCING TRACTION - EXPENSE, `12B9N-5AGpWBT8R1ePXBZIwnFmBC7MadIPo5NESUbAuw`
+- WebHub, `1VCTneWcGi78Ce2hQGhYOnB2lUK8Pj5sYCNN30Cr9vqU`
+- Apply For A Job Across All Partners, `1PYPebwsRPiO8y7ogsMegRpSFmR3E84gGPnJohcjm04o`
+- Apply or Refer & EARN, `1NoRX955F0dpxMReiC-6lcd3hgxFDccS3H9hzabTQghE`
 
 ## Run the dry-run
 
@@ -40,7 +37,7 @@ python3 -m ibex plan --out /tmp/ibex-plan.json --limit 10
 The plan file is the next batch for the automation. It contains contact details, so it stays in `/tmp`.
 
 ```bash
-python3 -m unittest tests.test_mapping
+python3 -m unittest tests.test_mapping tests.test_headers
 ```
 
 ## Automation prompt

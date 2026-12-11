@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
@@ -38,6 +39,21 @@ def sheets_service():
     return build("sheets", "v4", credentials=load_credentials(), cache_discovery=False)
 
 
+def execute(request):
+    """Run a Sheets request, waiting out a per-minute read quota."""
+    delay = 20
+    for attempt in range(4):
+        try:
+            return request.execute()
+        except HttpError as exc:
+            status = getattr(exc.resp, "status", None)
+            if status == 429 and attempt < 3:
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise
+
+
 def _cells(rows: list) -> list[str]:
     values: list[str] = []
     for row in rows:
@@ -51,12 +67,12 @@ def batch_columns(service, spreadsheet_id: str, tab: str, columns: list[str]) ->
     ranges = [f"'{tab}'!{column}1" for column in columns]
     ranges.extend(f"'{tab}'!{column}2:{column}" for column in columns)
     try:
-        response = (
+        request = (
             service.spreadsheets()
             .values()
             .batchGet(spreadsheetId=spreadsheet_id, ranges=ranges, majorDimension="ROWS")
-            .execute()
         )
+        response = execute(request)
     except HttpError as exc:
         status = getattr(exc.resp, "status", None)
         if status in (403, 404):

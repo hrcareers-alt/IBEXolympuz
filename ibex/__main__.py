@@ -24,7 +24,7 @@ def _print_summary(selection) -> None:
     print()
     for report in selection.reports:
         spec = report.spec
-        print(f"{spec.code} | {spec.tab} | {spec.ibex}")
+        print(f"{spec.spreadsheet_name} | {spec.tab} | {spec.ibex or '-'}")
         if report.error:
             print(f"  access: {report.error}")
             continue
