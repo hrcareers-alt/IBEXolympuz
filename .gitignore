@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+credentials.json
+service-account*.json
+ibex-plan.json
