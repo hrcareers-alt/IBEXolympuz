@@ -127,8 +127,11 @@ class RotationTests(unittest.TestCase):
         people = [_person("JS Sheet", index) for index in range(1, 6)]
         people.append(_person("CareerPlug PH", 9))
         selection = Selection(reports=[], people=people, target_date="2026-12-13")
-        batch = selection.batch(limit=2)
-        self.assertEqual([person.rows[0].tab for person in batch], ["JS Sheet", "CareerPlug PH"])
+        limited = selection.batch(limit=2)
+        self.assertEqual([person.rows[0].tab for person in limited], ["JS Sheet", "CareerPlug PH"])
+        everyone = selection.batch()
+        self.assertEqual(len(everyone), 6)
+        self.assertEqual([person.rows[0].tab for person in everyone[:2]], ["JS Sheet", "CareerPlug PH"])
 
 
 if __name__ == "__main__":

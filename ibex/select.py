@@ -15,7 +15,7 @@ from ibex.mapping import (
 )
 from ibex.discover import discover_tabs
 from ibex.sheets import SheetsError, batch_columns
-from ibex.sources import BATCH_LIMIT, REMARK, TabSpec
+from ibex.sources import REMARK, TabSpec
 
 
 @dataclass
@@ -216,8 +216,8 @@ class Selection:
     people: list[Person]
     target_date: str
 
-    def batch(self, limit: int = BATCH_LIMIT) -> list[Person]:
-        """Up to `limit` people, rotating across tabs so one sheet cannot fill the hour."""
+    def batch(self, limit: int | None = None) -> list[Person]:
+        """Every ready person, rotating across tabs. Pass a limit only to take a prefix."""
         buckets: dict[tuple[str, str], list[Person]] = {}
         order: list[tuple[str, str]] = []
         for person in self.people:
@@ -228,13 +228,15 @@ class Selection:
                 order.append(key)
             buckets[key].append(person)
         picked: list[Person] = []
-        while len(picked) < limit and any(buckets[key] for key in order):
+        while any(buckets[key] for key in order):
             for key in order:
-                if buckets[key] and len(picked) < limit:
+                if limit is not None and len(picked) >= limit:
+                    return picked
+                if buckets[key]:
                     picked.append(buckets[key].pop(0))
         return picked
 
-    def as_plan(self, limit: int = BATCH_LIMIT) -> dict:
+    def as_plan(self, limit: int | None = None) -> dict:
         batch = self.batch(limit)
         return {
             "target_date": self.target_date,

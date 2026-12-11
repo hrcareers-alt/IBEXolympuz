@@ -1,6 +1,6 @@
 """Dry-run the IBEX candidate selector.
 
-Prints counts only. `plan` writes the next batch, including contact details,
+Prints counts only. `plan` writes every ready person, including contact details,
 for the automation agent. This command never opens the form and never writes
 a remark.
 """
@@ -13,14 +13,14 @@ import sys
 
 from ibex.sheets import SheetsError, sheets_service
 from ibex.select import select_candidates
-from ibex.sources import BATCH_LIMIT, SECRET_ENV, SERVICE_ACCOUNT_EMAIL
+from ibex.sources import SECRET_ENV, SERVICE_ACCOUNT_EMAIL
 
 
 def _print_summary(selection) -> None:
     print(f"Target application date (next business day, Asia/Manila): {selection.target_date}")
     print(f"Service account: {SERVICE_ACCOUNT_EMAIL}")
     print(f"Ready people: {len(selection.people)}")
-    print(f"Next batch: {len(selection.batch(BATCH_LIMIT))} of {BATCH_LIMIT}")
+    print("Plan includes every ready person. There is no batch cap.")
     print()
     for report in selection.reports:
         spec = report.spec
@@ -47,14 +47,19 @@ def main(argv: list[str] | None = None) -> int:
         nargs="?",
         choices=("summary", "plan"),
         default="summary",
-        help="summary prints counts. plan writes the next batch JSON for the agent.",
+        help="summary prints counts. plan writes every ready person as JSON for the agent.",
     )
     parser.add_argument(
         "--out",
         default="",
         help="Where to write plan JSON. Required for the plan command. Keep it out of git.",
     )
-    parser.add_argument("--limit", type=int, default=BATCH_LIMIT)
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Optional. Omit it. The plan then includes every ready person.",
+    )
     args = parser.parse_args(argv)
 
     if args.command == "plan" and not args.out:

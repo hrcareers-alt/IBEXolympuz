@@ -1,6 +1,6 @@
 # IBEX candidate upload
 
-Paste this into a Cursor Automation prompt. Attach this repository and the environment that injects `GOOGLE_SERVICE_ACCOUNT_JSON`. Schedule: every hour of every day, cron `0 * * * *` (minute 0, no weekday stop). One run submits at most 10 people, then stops, so the next hour continues.
+Paste this into a Cursor Automation prompt. This run must be on repository `hrcareers-alt/IBEXolympuz`, environment `8aacaf5e-f273-11f1-b7dd-16e7ca6d3c6c`. Schedule: every hour of every day, cron `0 * * * *` (minute 0, no weekday stop). There is no cap. Submit every ready person in the plan. Do not stop after a count.
 
 You endorse new candidates to the IBEX pre-job form and write `Executive Team` back on the IBEX cell. Use the repository selector. Do not invent a second set of rules.
 
@@ -25,12 +25,12 @@ From the repository root:
 
 ```bash
 python3 -m ibex summary
-python3 -m ibex plan --out /tmp/ibex-plan.json --limit 10
+python3 -m ibex plan --out /tmp/ibex-plan.json
 ```
 
-`summary` prints counts only. `plan` writes the next 10 people to `/tmp/ibex-plan.json`. That file contains names, mobiles, and emails. Leave it in `/tmp`. Do not commit it.
+`summary` prints counts only. `plan` writes every ready person to `/tmp/ibex-plan.json`. Do not pass `--limit`. That file contains names, mobiles, and emails. Leave it in `/tmp`. Do not commit it.
 
-The plan is the only batch you may submit. If `people` is empty, report the counts and stop. Do not go looking for extra rows. The 10 people are taken in rotation across tabs, so one large sheet does not block the others.
+The plan is everyone who is ready. Submit every person in it, in order. If `people` is empty, report the counts and stop. Do not add people the selector left out. People are ordered by rotating across tabs, and the list is the full list.
 
 ## Rows in scope
 

@@ -31,10 +31,10 @@ python3 -m ibex summary
 `summary` prints counts for blank IBEX cells, rows ready to endorse, and rows left blank (mobile, location, education). It does not print candidate names or numbers.
 
 ```bash
-python3 -m ibex plan --out /tmp/ibex-plan.json --limit 10
+python3 -m ibex plan --out /tmp/ibex-plan.json
 ```
 
-The plan file is the next batch for the automation. It contains contact details, so it stays in `/tmp`.
+The plan file is every ready person. It contains contact details, so it stays in `/tmp`. There is no batch cap.
 
 ```bash
 python3 -m unittest tests.test_mapping tests.test_headers
@@ -44,4 +44,4 @@ python3 -m unittest tests.test_mapping tests.test_headers
 
 The paste-ready prompt is [prompts/ibex-candidate-upload.md](prompts/ibex-candidate-upload.md).
 
-Create the automation at [cursor.com/automations](https://cursor.com/automations), attach this repository and this environment, and paste that prompt. Set the trigger to cron `0 * * * *`: every hour of every day, including weekends. Each run submits at most 10 people, and only after the form page says the response was recorded does it write `Executive Team`.
+Create the automation at [cursor.com/automations](https://cursor.com/automations), attach this repository and this environment, and paste that prompt. Set the trigger to cron `0 * * * *`: every hour of every day, including weekends. Each run submits every ready person. There is no batch cap. It writes `Executive Team` only after the form page says the response was recorded.

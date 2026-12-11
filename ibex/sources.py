@@ -39,8 +39,6 @@ WORKBOOKS: tuple[tuple[str, str], ...] = (
     (REFERRAL_ID, "Apply or Refer & EARN"),
 )
 
-BATCH_LIMIT = 10
-
 FORM_URL = (
     "https://docs.google.com/forms/d/e/"
     "1FAIpQLSdxw6nizkhs3hUXEj2maOdIw_BhcoGA0SoegKceCIbNo9CppQ/viewform"
